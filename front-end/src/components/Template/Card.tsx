@@ -1,9 +1,132 @@
+
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { Template } from "./data";
 
 interface CardProps {
   template: Template;
+}
+
+function InvitationContent({ template }: { template: Template }) {
+  return (
+    <div
+      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#FFFDFC] px-3 py-5 text-center"
+      style={{ color: template.accent }}
+    >
+      <div className="pointer-events-none absolute inset-1.5 border border-current/20" />
+
+      <span className="relative text-[7px] uppercase tracking-[0.2em]">
+        The Wedding Of
+      </span>
+
+      <div className="relative my-4 flex h-14 w-14 items-center justify-center rounded-full border border-current/30">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-current/20">
+          <span className="font-serif text-lg italic">A & B</span>
+        </div>
+      </div>
+
+      <h3 className="relative font-serif text-base italic leading-tight">
+        Amelia & Benjamin
+      </h3>
+
+      <div className="relative my-3 h-px w-7 bg-current" />
+
+      <p className="relative text-[7px] uppercase tracking-[0.2em]">
+        Saturday
+      </p>
+
+      <p className="relative mt-1 text-[8px] font-medium tracking-widest">
+        20 . 12 . 2026
+      </p>
+
+      <span className="relative mt-4 text-[7px] uppercase tracking-[0.15em]">
+        You're Invited
+      </span>
+    </div>
+  );
+}
+
+function TemplateImage({
+  src,
+  alt,
+  position = "center",
+}: {
+  src?: string;
+  alt: string;
+  position?: string;
+}) {
+  return (
+    <div className="relative h-full min-w-0 flex-1 overflow-hidden bg-[#E9DAD6]">
+      {src && (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: position }}
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function TemplateLayout({ template }: { template: Template }) {
+  const { layout, images } = template;
+
+  if (layout === "center") {
+    return (
+      <div className="flex h-full w-full items-stretch">
+        <TemplateImage
+          src={images.groom}
+          alt="Groom portrait"
+          position="center"
+        />
+
+        <div className="relative z-10 flex h-full w-[42%] shrink-0 items-center justify-center shadow-xl">
+          <InvitationContent template={template} />
+        </div>
+
+        <TemplateImage
+          src={images.bride}
+          alt="Bride portrait"
+          position="center"
+        />
+      </div>
+    );
+  }
+
+  if (layout === "left") {
+    return (
+      <div className="flex h-full w-full items-stretch">
+        <div className="relative z-10 flex h-full w-[42%] shrink-0 items-center justify-center shadow-xl">
+          <InvitationContent template={template} />
+        </div>
+
+        <TemplateImage
+          src={images.couple}
+          alt="Bride and groom together"
+          position="center"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full w-full items-stretch">
+      <TemplateImage
+        src={images.couple}
+        alt="Bride and groom together"
+        position="center"
+      />
+
+      <div className="relative z-10 flex h-full w-[42%] shrink-0 items-center justify-center shadow-xl">
+        <InvitationContent template={template} />
+      </div>
+    </div>
+  );
 }
 
 function Card({ template }: CardProps) {
@@ -13,59 +136,14 @@ function Card({ template }: CardProps) {
       <Link
         to={`/templates/${template.id}`}
         aria-label={`View ${template.name} template`}
-        className="relative flex h-[360px] items-center justify-center overflow-hidden p-7 sm:p-9"
+        className="relative block h-[360px] overflow-hidden"
         style={{ background: template.background }}
       >
-        {/* Decorative Elements */}
-        <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-white/30" />
-        <div className="pointer-events-none absolute -bottom-16 -left-12 h-48 w-48 rounded-full border border-white/30" />
-
-        {/* Invitation Mockup */}
-        <div className="relative flex h-full w-full max-w-[230px] flex-col items-center justify-center border border-white/60 bg-[#FFFDFC]/90 px-5 py-8 text-center shadow-[0_12px_35px_rgba(70,50,50,0.12)] backdrop-blur-sm transition-transform duration-500 group-hover:scale-[1.02]">
-          <div className="pointer-events-none absolute inset-2 border border-[#DCC7C4]/60" />
-
-          <span className="relative text-[9px] uppercase tracking-[0.35em] text-[#A38D91]">
-            The Wedding Of
-          </span>
-
-          <div className="relative my-7 flex h-24 w-24 items-center justify-center rounded-full border border-[#E9C6CB]">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#DDB7BE]">
-              <span
-                className="font-serif text-3xl italic"
-                style={{ color: template.accent }}
-              >
-                A & B
-              </span>
-            </div>
-          </div>
-
-          <h3
-            className="relative font-serif text-2xl italic"
-            style={{ color: template.accent }}
-          >
-            Amelia & Benjamin
-          </h3>
-
-          <div
-            className="relative my-5 h-px w-10"
-            style={{ backgroundColor: template.accent }}
-          />
-
-          <p className="relative text-[9px] uppercase tracking-[0.3em] text-[#A38D91]">
-            Saturday
-          </p>
-
-          <p className="relative mt-2 text-xs font-medium tracking-[0.2em] text-[#72545B]">
-            20 . 12 . 2026
-          </p>
-
-          <span className="relative mt-7 text-[9px] uppercase tracking-[0.25em] text-[#A38D91]">
-            You're Invited
-          </span>
+        <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.02]">
+          <TemplateLayout template={template} />
         </div>
 
-        {/* Preview Label */}
-        <span className="absolute bottom-5 right-5 rounded-full border border-white/50 bg-white/70 px-3 py-1.5 text-[10px] font-medium tracking-wide text-[#72545B] backdrop-blur-sm">
+        <span className="absolute bottom-4 right-4 z-20 rounded-full border border-white/50 bg-white/80 px-3 py-1.5 text-[10px] font-medium tracking-wide text-[#72545B] backdrop-blur-sm">
           Live Preview
         </span>
       </Link>
@@ -92,7 +170,6 @@ function Card({ template }: CardProps) {
           {template.description}
         </p>
 
-        {/* View Details */}
         <Link
           to={`/templates/${template.id}`}
           className="mt-6 flex items-center justify-between border-t border-[#F0E4E5] pt-4 text-sm font-semibold text-[#806D70] transition-colors duration-300 hover:text-[#C9798B]"
