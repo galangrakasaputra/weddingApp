@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 const faqs = [
@@ -32,33 +31,70 @@ const faqs = [
 
 function FAQ() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const toggleFAQ = (index: number) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.15,
+      },
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="relative overflow-hidden border-t border-[#F6E8E9] bg-[#FFFDFC] px-8 py-20 sm:px-10 md:px-12 md:py-24 lg:px-16 xl:px-20 2xl:px-24">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden border-t border-[#F6E8E9] bg-[#FFFDFC] px-8 py-20 sm:px-10 md:px-12 md:py-24 lg:px-16 xl:px-20 2xl:px-24"
+    >
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -right-40 top-10 h-[350px] w-[350px] rounded-full bg-[#F8DDE2]/30 blur-3xl" />
 
       <div className="relative mx-auto max-w-[1600px]">
         {/* Header */}
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9798B]">
+          <span
+            className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9798B] ${
+              isVisible ? "faq-reveal faq-reveal-1" : "opacity-0"
+            }`}
+          >
             <span className="h-px w-7 bg-[#E9A5B2]" />
             FAQ
             <span className="h-px w-7 bg-[#E9A5B2]" />
           </span>
 
-          <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-[#72545B] md:text-5xl">
+          <h2
+            className={`mt-4 font-serif text-4xl leading-tight tracking-tight text-[#72545B] md:text-5xl ${
+              isVisible ? "faq-reveal faq-reveal-2" : "opacity-0"
+            }`}
+          >
             Everything You Need
             <span className="block italic text-[#D98E9E]">
               to Know About Wedly.
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-[#806D70] md:text-lg">
+          <p
+            className={`mx-auto mt-5 max-w-xl text-base leading-8 text-[#806D70] md:text-lg ${
+              isVisible ? "faq-reveal faq-reveal-3" : "opacity-0"
+            }`}
+          >
             Punya pertanyaan sebelum membuat undangan?
             Temukan informasi yang kamu butuhkan di sini.
           </p>
@@ -72,7 +108,11 @@ function FAQ() {
             return (
               <div
                 key={index}
-                className="border-b border-[#F6E8E9] last:border-b-0"
+                className={`border-b border-[#F6E8E9] last:border-b-0 ${
+                  isVisible
+                    ? `faq-reveal faq-reveal-${Math.min(index + 2, 6)}`
+                    : "opacity-0"
+                }`}
               >
                 <button
                   type="button"

@@ -10,14 +10,14 @@ function Hero() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#FFF9F6]">
+    <section className="relative isolate min-h-[calc(100svh-64px)] overflow-hidden bg-[#FFF9F6]">
       {/* Decorative Background */}
       <div className="pointer-events-none absolute -right-32 -top-32 h-[450px] w-[450px] rounded-full bg-[#F8DDE2]/50 blur-3xl" />
 
       <div className="pointer-events-none absolute -bottom-40 -left-32 h-[400px] w-[400px] rounded-full bg-[#FCE9E5]/70 blur-3xl" />
 
       {/* Main Container */}
-      <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-10 px-8 pb-16 pt-8 sm:gap-12 sm:px-10 md:grid-cols-2 md:gap-14 md:px-12 md:pb-20 md:pt-10 lg:px-16 xl:px-20 2xl:px-24">
+      <div className="relative mx-auto grid min-h-[calc(100svh-64px)] w-full max-w-[1600px] items-center gap-12 px-6 py-12 sm:px-10 md:grid-cols-2 md:items-start md:gap-14 md:px-12 md:py-10 lg:px-16 xl:px-20 2xl:px-24">
 
         {/* Hero Content */}
         <div className="relative z-10">
@@ -76,27 +76,27 @@ function Hero() {
         </div>
 
         {/* Hero Visual */}
-        <div className="relative mx-auto flex w-full max-w-[540px] items-center justify-center py-4 md:py-6">
+        <div className="relative mx-auto flex w-full max-w-[540px] items-start justify-center py-0">
           {/* Background Decoration */}
-          <div className="absolute h-[380px] w-[380px] rounded-full bg-[#F8DDE2]/60 blur-2xl" />
+          <div className="absolute top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#F8DDE2]/60 blur-2xl" />
 
           {/* Smartphone */}
           <div className="relative z-10 w-[255px] rounded-[36px] border-[7px] border-[#72545B] bg-[#72545B] p-[5px] shadow-[0_25px_70px_rgba(114,84,91,0.25)] md:w-[275px]">
 
             {/* Phone Screen */}
-            <div className="relative min-h-[490px] overflow-hidden rounded-[27px] bg-[#FFF9F6]">
+            <div className="relative h-[460px] overflow-hidden rounded-[27px] bg-[#FFF9F6]">
 
               {/* Phone Notch */}
               <div className="absolute left-1/2 top-2 z-20 h-5 w-20 -translate-x-1/2 rounded-full bg-[#72545B]" />
 
               {/* Invitation Cover */}
-              <div className="flex min-h-[490px] flex-col items-center justify-center px-5 py-12 text-center">
+              <div className="flex h-full flex-col items-center justify-center px-5 py-8 text-center">
                 <span className="text-[9px] uppercase tracking-[0.35em] text-[#A47D83]">
                   The Wedding Of
                 </span>
 
-                <div className="my-8 flex h-36 w-36 items-center justify-center rounded-full border border-[#E9C6CB] bg-[#F8E8E8]">
-                  <div className="flex h-32 w-32 items-center justify-center rounded-full border border-[#DDB7BE]">
+                <div className="my-6 flex h-32 w-32 items-center justify-center rounded-full border border-[#E9C6CB] bg-[#F8E8E8]">
+                  <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[#DDB7BE]">
                     <span className="font-serif text-4xl italic text-[#A66F7B]">
                       A & B
                     </span>
@@ -107,7 +107,7 @@ function Hero() {
                   Amelia & Benjamin
                 </p>
 
-                <div className="my-5 h-px w-12 bg-[#D9A4AE]" />
+                <div className="my-4 h-px w-12 bg-[#D9A4AE]" />
 
                 <p className="text-[9px] uppercase tracking-[0.3em] text-[#A47D83]">
                   Saturday
@@ -117,13 +117,13 @@ function Hero() {
                   20 . 12 . 2026
                 </p>
 
-                <div className="mt-10 rounded-full border border-[#E9C6CB] px-6 py-2.5">
+                <div className="mt-7 rounded-full border border-[#E9C6CB] px-6 py-2">
                   <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#A66F7B]">
                     Open Invitation
                   </span>
                 </div>
 
-                <p className="mt-8 text-[9px] text-[#A38D91]">
+                <p className="mt-5 text-[9px] text-[#A38D91]">
                   Made with love by Wedly
                 </p>
               </div>

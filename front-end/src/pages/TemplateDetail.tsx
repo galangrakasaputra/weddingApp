@@ -10,7 +10,7 @@ import Related from "../components/TemplateDetail/Related";
 
 import CTA from "../components/Home/CTA";
 import Footer from "../components/Home/Footer";
-
+import Navbar from "../components/Navbar";
 function TemplateDetail() {
   const { id } = useParams<{ id: string }>();
 
@@ -20,6 +20,7 @@ function TemplateDetail() {
     return (
       <>
         <main className="flex min-h-[70vh] flex-col items-center justify-center bg-[#FFF9F6] px-6 text-center">
+          <Navbar />
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9798B]">
             Template Collection
           </span>
@@ -52,6 +53,7 @@ function TemplateDetail() {
     <>
       <main className="mx-auto w-full max-w-[1600px] px-8 py-10 sm:px-10 md:px-12 md:py-14 lg:px-16 xl:px-20 2xl:px-24">
         {/* Back Navigation */}
+        <Navbar />
         <Link
           to="/templates"
           className="group mb-9 inline-flex items-center gap-2 text-sm font-medium text-[#806D70] transition-colors duration-300 hover:text-[#C9798B]"

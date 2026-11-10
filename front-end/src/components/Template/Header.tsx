@@ -1,11 +1,11 @@
 function Header() {
   return (
-    <section className="relative overflow-hidden border-b border-[#F6E8E9] bg-[#FFF9F6]">
+    <section className="relative isolate flex min-h-[calc(100svh-64px)] items-center overflow-hidden border-b border-[#F6E8E9] bg-[#FFF9F6]">
       {/* Decorative Background */}
       <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#F8DDE2]/50 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#FCE9E5]/70 blur-3xl" />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-8 py-16 text-center sm:px-10 md:px-12 md:py-20 lg:px-16 xl:px-20 2xl:px-24">
+      <div className="relative mx-auto flex min-h-[calc(100svh-64px)] w-full max-w-[1600px] flex-col items-center justify-center px-8 py-12 text-center sm:px-10 md:px-12 lg:px-16 xl:px-20 2xl:px-24">
         <div className="inline-flex items-center gap-3">
           <span className="h-px w-8 bg-[#E9A5B2]" />
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9798B]">
