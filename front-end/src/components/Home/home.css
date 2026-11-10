@@ -1,0 +1,170 @@
+
+/* ========================================
+   HOME - SCROLL REVEAL BASE
+======================================== */
+
+.hero-reveal,
+.hero-phone-reveal,
+.featured-reveal,
+.how-it-works-reveal,
+.faq-reveal,
+.cta-reveal {
+  opacity: 0;
+  animation: none;
+}
+
+/* ========================================
+   HOME - HERO ANIMATIONS
+======================================== */
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade-left {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-reveal.is-visible {
+  animation: hero-fade-up 0.8s ease-out forwards;
+}
+
+.hero-reveal-1.is-visible { animation-delay: 0.1s; }
+.hero-reveal-2.is-visible { animation-delay: 0.25s; }
+.hero-reveal-3.is-visible { animation-delay: 0.4s; }
+.hero-reveal-4.is-visible { animation-delay: 0.55s; }
+.hero-reveal-5.is-visible { animation-delay: 0.7s; }
+
+.hero-phone-reveal.is-visible {
+  animation: hero-fade-left 1s ease-out 0.3s forwards;
+}
+
+/* ========================================
+   HOME - FEATURED ANIMATIONS
+======================================== */
+
+@keyframes featured-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.featured-reveal.is-visible {
+  animation: featured-fade-up 0.8s ease-out forwards;
+}
+
+.featured-reveal-1.is-visible { animation-delay: 0.1s; }
+.featured-reveal-2.is-visible { animation-delay: 0.25s; }
+.featured-reveal-3.is-visible { animation-delay: 0.4s; }
+.featured-reveal-4.is-visible { animation-delay: 0.55s; }
+
+/* ========================================
+   HOME - HOW IT WORKS ANIMATIONS
+======================================== */
+
+@keyframes how-it-works-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.how-it-works-reveal.is-visible {
+  animation: how-it-works-fade-up 0.8s ease-out forwards;
+}
+
+.how-it-works-reveal-1.is-visible { animation-delay: 0.1s; }
+.how-it-works-reveal-2.is-visible { animation-delay: 0.25s; }
+.how-it-works-reveal-3.is-visible { animation-delay: 0.4s; }
+.how-it-works-reveal-4.is-visible { animation-delay: 0.55s; }
+
+/* ========================================
+   HOME - FAQ ANIMATIONS
+======================================== */
+
+@keyframes faq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-reveal.is-visible {
+  animation: faq-fade-up 0.7s ease-out forwards;
+}
+
+.faq-reveal-1.is-visible { animation-delay: 0.1s; }
+.faq-reveal-2.is-visible { animation-delay: 0.25s; }
+.faq-reveal-3.is-visible { animation-delay: 0.4s; }
+.faq-reveal-4.is-visible { animation-delay: 0.55s; }
+.faq-reveal-5.is-visible { animation-delay: 0.7s; }
+.faq-reveal-6.is-visible { animation-delay: 0.85s; }
+
+/* ========================================
+   HOME - CTA ANIMATIONS
+======================================== */
+
+@keyframes cta-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cta-reveal.is-visible {
+  animation: cta-fade-up 0.8s ease-out forwards;
+}
+
+.cta-reveal-1.is-visible { animation-delay: 0.1s; }
+.cta-reveal-2.is-visible { animation-delay: 0.25s; }
+.cta-reveal-3.is-visible { animation-delay: 0.4s; }
+.cta-reveal-4.is-visible { animation-delay: 0.55s; }
+.cta-reveal-5.is-visible { animation-delay: 0.7s; }
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-phone-reveal,
+  .featured-reveal,
+  .how-it-works-reveal,
+  .faq-reveal,
+  .cta-reveal {
+    opacity: 1;
+    animation: none !important;
+    transform: none;
+  }
+}
